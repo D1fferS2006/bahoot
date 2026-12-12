@@ -15,17 +15,13 @@ from fastapi.staticfiles import StaticFiles
 QUESTION_SECONDS = 30
 GAME_TTL_SECONDS = 4 * 60 * 60  # forget games after 4 hours
 
-UNI = "Photo: © University of Plymouth (plymouth.ac.uk)"
-
-# 10 questions about the University of Plymouth. Pictures live in static/img;
-# sources and licences are listed in CREDITS.md.
+# 10 questions about the University of Plymouth. Pictures are optional; they live
+# in static/img and their sources and licences are listed in CREDITS.md.
 QUESTIONS = [
     {
         "text": "The university traces its roots to 1862. What kind of school was it then?",
         "options": ["A school of art", "A school of navigation", "A medical school", "A mining school"],
         "correct": 1,
-        "image": "q01-history.jpg",
-        "credit": UNI,
     },
     {
         "text": "In which year did it officially become a university?",
@@ -59,36 +55,26 @@ QUESTIONS = [
         "text": "In 2004, Plymouth professor Richard Thompson coined which term?",
         "options": ["Microplastics", "Ocean acidification", "Blue carbon", "Ghost nets"],
         "correct": 0,
-        "image": "q06-litter.jpg",
-        "credit": UNI,
     },
     {
         "text": "What can the COAST Lab in the Marine Building create indoors?",
         "options": ["Earthquakes", "Snowstorms", "Waves, currents and wind", "Lightning"],
         "correct": 2,
-        "image": "q07-coast.jpg",
-        "credit": UNI,
     },
     {
         "text": "Which royal opened the university's Marine Building in 2012?",
         "options": ["The Duke of Edinburgh", "Queen Elizabeth II", "Prince William", "Princess Anne"],
         "correct": 0,
-        "image": "q08-marine.jpg",
-        "credit": UNI,
     },
     {
         "text": "The university helped build the Mayflower Autonomous Ship. What made it special?",
         "options": ["Made of recycled plastic", "No crew on board", "Powered by wind only", "Fastest ship ever built"],
         "correct": 1,
-        "image": "q09-mayflower.jpg",
-        "credit": UNI,
     },
     {
         "text": "The campus is a short walk from which famous seafront?",
         "options": ["Brighton Pier", "Plymouth Hoe", "Blackpool Promenade", "Weymouth Beach"],
         "correct": 1,
-        "image": "q10-hoe.jpg",
-        "credit": UNI,
     },
 ]
 
@@ -145,8 +131,8 @@ def question_fields(g: Game) -> dict:
         "index": g.q,
         "text": q["text"],
         "options": q["options"],
-        "image": f"/static/img/{q['image']}",
-        "credit": q["credit"],
+        "image": f"/static/img/{q['image']}" if q.get("image") else None,
+        "credit": q.get("credit", ""),
         "duration": QUESTION_SECONDS,
         "remaining": max(0.0, g.deadline - time.time()),
     }
@@ -157,7 +143,7 @@ def host_view(g: Game) -> dict:
         "type": "state",
         "phase": g.phase,
         "total": len(QUESTIONS),
-        "images": [f"/static/img/{q['image']}" for q in QUESTIONS],
+        "images": [f"/static/img/{q['image']}" for q in QUESTIONS if q.get("image")],
         "players": [{"name": p.name, "avatar": p.avatar} for p in g.players.values()],
     }
     if g.phase in ("question", "reveal"):

@@ -86,7 +86,8 @@ function render(s) {
     document.getElementById("total-players").textContent = s.players.length;
     optionTiles(document.getElementById("q-options"), s.options);
     const img = document.getElementById("q-img");
-    if (img.getAttribute("src") !== s.image) img.src = s.image;
+    img.closest(".q-figure").classList.toggle("hidden", !s.image);
+    if (s.image && img.getAttribute("src") !== s.image) img.src = s.image;
     document.getElementById("q-credit").textContent = s.credit;
     startCountdown(document.getElementById("timer"), s.remaining);
   } else if (s.phase === "reveal") {

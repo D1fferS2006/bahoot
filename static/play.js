@@ -54,7 +54,8 @@ function render(s) {
     document.getElementById("q-progress").textContent = `Question ${s.index + 1} of ${s.total}`;
     document.getElementById("q-text").textContent = s.text;
     const img = document.getElementById("q-img");
-    if (img.getAttribute("src") !== s.image) img.src = s.image;
+    img.closest(".q-figure").classList.toggle("hidden", !s.image);
+    if (s.image && img.getAttribute("src") !== s.image) img.src = s.image;
     const grid = document.getElementById("answers");
     if (grid.dataset.index !== String(s.index)) {
       grid.dataset.index = s.index;
