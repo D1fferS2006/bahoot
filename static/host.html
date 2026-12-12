@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bahoot! – Host</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <span>Bahoot!</span>
+    <span id="progress"></span>
+  </div>
+
+  <!-- Lobby -->
+  <div class="screen" id="lobby">
+    <div class="lobby">
+      <div class="qr"><img id="qr" alt="QR code to join"></div>
+      <div class="card">
+        <p class="big">Scan to join, or open</p>
+        <p class="join-url" id="join-url"></p>
+        <p class="muted" style="margin-top:1rem">Game PIN</p>
+        <p class="pin" id="pin"></p>
+      </div>
+    </div>
+    <p class="big"><span id="player-count">0</span> players joined</p>
+    <div class="players" id="players"></div>
+    <button id="start" disabled>Start game</button>
+  </div>
+
+  <!-- Question -->
+  <div class="screen hidden" id="question">
+    <div class="question-text" id="q-text"></div>
+    <div class="status-row">
+      <div class="timer" id="timer">30</div>
+      <div class="card big"><span id="answered">0</span> / <span id="total-players">0</span> answered</div>
+      <button id="skip">Skip</button>
+    </div>
+    <div class="options" id="q-options"></div>
+  </div>
+
+  <!-- Reveal -->
+  <div class="screen hidden" id="reveal">
+    <div class="question-text" id="r-text"></div>
+    <div class="options" id="r-options"></div>
+    <h2>Top players</h2>
+    <div class="leaderboard" id="r-leaderboard"></div>
+    <button id="next">Next</button>
+  </div>
+
+  <!-- Finished -->
+  <div class="screen hidden" id="finished">
+    <h1>🏆 Final results</h1>
+    <div class="leaderboard" id="f-leaderboard"></div>
+    <a class="btn" href="/">New game</a>
+  </div>
+
+  <!-- Error -->
+  <div class="screen hidden" id="error-screen">
+    <h2>Oops</h2>
+    <p class="error big" id="error-msg"></p>
+    <a class="btn" href="/">Back to start</a>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/host.js"></script>
+</body>
+</html>

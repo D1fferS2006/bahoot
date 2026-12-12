@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bahoot!</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="screen">
+    <h1>Bahoot!</h1>
+    <p class="big muted">A tiny live quiz. 3 questions, 30 seconds each.</p>
+    <button id="create">Host a new game</button>
+    <p id="error" class="error hidden"></p>
+  </div>
+  <script>
+    document.getElementById("create").onclick = async (e) => {
+      e.target.disabled = true;
+      try {
+        const res = await fetch("/api/games", { method: "POST" });
+        if (!res.ok) throw new Error("Server error " + res.status);
+        const game = await res.json();
+        localStorage.setItem("host:" + game.id, game.host_token);
+        location.href = "/host/" + game.id;
+      } catch (err) {
+        const box = document.getElementById("error");
+        box.textContent = "Could not create a game: " + err.message;
+        box.classList.remove("hidden");
+        e.target.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>

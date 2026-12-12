@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Bahoot! – Play</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <span id="me">Bahoot!</span>
+    <span id="my-score"></span>
+  </div>
+
+  <!-- Join -->
+  <div class="screen" id="join">
+    <h1>Bahoot!</h1>
+    <p class="muted" id="join-pin"></p>
+    <form id="join-form" class="screen" style="padding:0">
+      <input id="name" maxlength="20" placeholder="Your nickname" autocomplete="off" required>
+      <button type="submit">Join</button>
+    </form>
+    <p id="join-error" class="error hidden"></p>
+  </div>
+
+  <!-- Waiting in lobby -->
+  <div class="screen hidden" id="waiting">
+    <h2>You're in!</h2>
+    <p class="big muted">See your name on the big screen?<br>Waiting for the host to start…</p>
+  </div>
+
+  <!-- Answering -->
+  <div class="screen hidden" id="question">
+    <p class="muted" id="q-progress"></p>
+    <p class="big" id="q-text"></p>
+    <div class="timer" id="timer">30</div>
+    <div class="answer-grid" id="answers"></div>
+  </div>
+
+  <!-- Answer submitted -->
+  <div class="screen hidden" id="answered">
+    <h2>Answer locked in!</h2>
+    <p class="big muted">Waiting for everyone else…</p>
+  </div>
+
+  <!-- Result of a question -->
+  <div class="screen hidden" id="reveal">
+    <p class="result" id="result"></p>
+    <p class="big" id="result-detail"></p>
+    <p class="big muted" id="result-rank"></p>
+  </div>
+
+  <!-- Game over -->
+  <div class="screen hidden" id="finished">
+    <h2>Game over!</h2>
+    <p class="result" id="final-rank"></p>
+    <p class="big" id="final-score"></p>
+  </div>
+
+  <!-- Fatal error -->
+  <div class="screen hidden" id="error-screen">
+    <h2>Oops</h2>
+    <p class="error big" id="error-msg"></p>
+  </div>
+
+  <script src="/static/common.js"></script>
+  <script src="/static/play.js"></script>
+</body>
+</html>
