@@ -16,6 +16,15 @@ document.getElementById("start").onclick = () => send("start");
 document.getElementById("next").onclick = () => send("next");
 document.getElementById("skip").onclick = () => send("skip");
 
+// Keyboard / presentation clicker: Enter, Space, Right arrow or Page Down
+// presses whichever of Start / Skip / Next is on screen.
+document.addEventListener("keydown", (e) => {
+  if (!["Enter", " ", "ArrowRight", "PageDown"].includes(e.key)) return;
+  const btn = ["start", "skip", "next"].map((id) => document.getElementById(id))
+    .find((b) => b.offsetParent !== null && !b.disabled);
+  if (btn) { e.preventDefault(); btn.click(); }
+});
+
 // Music: browsers only allow sound after a click, so it starts on the
 // host's first click anywhere (e.g. "Start game"), unless they turned it off.
 const musicBtn = document.getElementById("music");

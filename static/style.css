@@ -252,6 +252,20 @@ input {
 }
 .row.first { background: var(--gold); font-size: 1.4rem; }
 
+/* Results screen: the Next button must always stay on screen, so the
+   leaderboard is the part that gives way when space runs out. */
+#reveal .leaderboard { flex: 0 1 auto; min-height: 0; overflow: hidden; }
+#reveal .row { flex-shrink: 0; }
+#reveal > :not(.leaderboard) { flex-shrink: 0; }
+@media (max-height: 760px) {
+  #reveal .row { font-size: 1rem; padding: 0.3rem 1rem; }
+  #reveal .row.first { font-size: 1.1rem; }
+  #reveal .option { padding: 0.5rem 1rem; }
+  #reveal .question-text { padding: 0.5rem 1rem; font-size: clamp(1.1rem, 2.4vw, 1.8rem); }
+  #reveal .sub { font-size: 1.1rem; }
+  #reveal #next { padding: 0.6rem 1.75rem; }
+}
+
 .result { font-size: clamp(2rem, 9vw, 4rem); font-weight: 800; }
 .result.good { color: #7CFC9A; }
 .result.bad { color: #ff8a9a; }
