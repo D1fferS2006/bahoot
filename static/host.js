@@ -16,6 +16,24 @@ document.getElementById("start").onclick = () => send("start");
 document.getElementById("next").onclick = () => send("next");
 document.getElementById("skip").onclick = () => send("skip");
 
+// Music: browsers only allow sound after a click, so it starts on the
+// host's first click anywhere (e.g. "Start game"), unless they turned it off.
+const musicBtn = document.getElementById("music");
+let musicTouched = false;
+function updateMusicBtn() { musicBtn.textContent = Music.playing ? "🎵 Music on" : "🔇 Music off"; }
+musicBtn.onclick = () => {
+  musicTouched = true;
+  Music.playing ? Music.stop() : Music.start();
+  updateMusicBtn();
+};
+document.addEventListener("click", (e) => {
+  if (!musicTouched && e.target !== musicBtn) {
+    musicTouched = true;
+    Music.start();
+    updateMusicBtn();
+  }
+});
+
 function optionTiles(container, options, correct, counts) {
   container.replaceChildren(
     ...options.map((text, i) => {
@@ -38,7 +56,9 @@ function render(s) {
   if (s.phase === "lobby") {
     show("lobby");
     document.getElementById("player-count").textContent = s.players.length;
-    document.getElementById("players").replaceChildren(...s.players.map((n) => el("span", "chip", n)));
+    document.getElementById("players").replaceChildren(
+      ...s.players.map((p) => el("span", "chip", `${p.avatar} ${p.name}`))
+    );
     document.getElementById("start").disabled = s.players.length === 0;
   } else if (s.phase === "question") {
     show("question");

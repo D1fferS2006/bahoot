@@ -5,10 +5,26 @@ let stopped = false;  // true after a fatal error, no reconnects
 
 document.getElementById("join-pin").textContent = "Game PIN " + gameId;
 
+// Avatar picker (list comes from the server, a random one is preselected)
+let avatar = "";
+fetch("/api/avatars").then((r) => r.json()).then((list) => {
+  avatar = list[Math.floor(Math.random() * list.length)];
+  const box = document.getElementById("avatars");
+  box.replaceChildren(...list.map((a) => {
+    const b = el("button", "avatar" + (a === avatar ? " selected" : ""), a);
+    b.type = "button";
+    b.onclick = () => {
+      avatar = a;
+      box.querySelectorAll(".avatar").forEach((x) => x.classList.toggle("selected", x === b));
+    };
+    return b;
+  }));
+});
+
 document.getElementById("join-form").onsubmit = (e) => {
   e.preventDefault();
   const name = document.getElementById("name").value.trim();
-  if (name) connect({ name });
+  if (name) connect({ name, avatar });
 };
 
 function ordinal(n) {
@@ -26,7 +42,8 @@ function answer(i) {
 function render(s) {
   joined = true;
   sessionStorage.setItem(pidKey, s.pid);
-  document.getElementById("me").textContent = s.name;
+  document.getElementById("me").textContent = `${s.avatar} ${s.name}`;
+  document.getElementById("my-avatar").textContent = s.avatar;
   document.getElementById("my-score").textContent = s.score + " pts";
 
   if (s.phase === "lobby") {
@@ -53,7 +70,7 @@ function render(s) {
     stopCountdown();
     show("reveal");
     const result = document.getElementById("result");
-    result.textContent = s.was_correct ? "Correct!" : s.answer === null ? "Time's up!" : "Wrong";
+    result.textContent = s.was_correct ? "🎉 Correct!" : s.answer === null ? "⏰ Time's up!" : "❌ Wrong";
     result.className = "result " + (s.was_correct ? "good" : "bad");
     document.getElementById("result-detail").textContent = s.was_correct
       ? `+${s.points} points`
@@ -61,7 +78,7 @@ function render(s) {
     document.getElementById("result-rank").textContent = `You're in ${ordinal(s.rank)} place`;
   } else if (s.phase === "finished") {
     show("finished");
-    document.getElementById("final-rank").textContent = `${ordinal(s.rank)} of ${s.players_count}`;
+    document.getElementById("final-rank").textContent = `${MEDALS[s.rank - 1] || "🎄"} ${ordinal(s.rank)} of ${s.players_count}`;
     document.getElementById("final-score").textContent = `${s.score} points`;
   }
 }

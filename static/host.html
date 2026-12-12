@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bahoot! – Host</title>
+  <title>Bahoot! 🎄 Host</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
   <div class="topbar">
-    <span>Bahoot!</span>
-    <span id="progress"></span>
+    <span>🎄 Bahoot! Christmas Quiz</span>
+    <span><span id="progress"></span> <button id="music" class="music-btn">🔇 Music off</button></span>
   </div>
 
   <!-- Lobby -->
@@ -23,9 +23,9 @@
         <p class="pin" id="pin"></p>
       </div>
     </div>
-    <p class="big"><span id="player-count">0</span> players joined</p>
+    <p class="big">🎅 <span id="player-count">0</span> players joined</p>
     <div class="players" id="players"></div>
-    <button id="start" disabled>Start game</button>
+    <button id="start" disabled>🎁 Start game</button>
   </div>
 
   <!-- Question -->
@@ -43,14 +43,14 @@
   <div class="screen hidden" id="reveal">
     <div class="question-text" id="r-text"></div>
     <div class="options" id="r-options"></div>
-    <h2>Top players</h2>
+    <h2>⭐ Top players ⭐</h2>
     <div class="leaderboard" id="r-leaderboard"></div>
     <button id="next">Next</button>
   </div>
 
   <!-- Finished -->
   <div class="screen hidden" id="finished">
-    <h1>🏆 Final results</h1>
+    <h1>🏆 Final results 🎄</h1>
     <div class="leaderboard" id="f-leaderboard"></div>
     <a class="btn" href="/">New game</a>
   </div>
@@ -63,6 +63,7 @@
   </div>
 
   <script src="/static/common.js"></script>
+  <script src="/static/music.js"></script>
   <script src="/static/host.js"></script>
 </body>
 </html>

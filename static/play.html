@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>Bahoot! – Play</title>
+  <title>Bahoot! 🎄 Play</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
@@ -14,17 +14,20 @@
 
   <!-- Join -->
   <div class="screen" id="join">
-    <h1>Bahoot!</h1>
+    <h1>🎄 Bahoot!</h1>
     <p class="muted" id="join-pin"></p>
-    <form id="join-form" class="screen" style="padding:0">
+    <form id="join-form" class="stack">
+      <p class="muted">Pick your avatar</p>
+      <div class="avatars" id="avatars"></div>
       <input id="name" maxlength="20" placeholder="Your nickname" autocomplete="off" required>
-      <button type="submit">Join</button>
+      <button type="submit">Join 🎅</button>
     </form>
     <p id="join-error" class="error hidden"></p>
   </div>
 
   <!-- Waiting in lobby -->
   <div class="screen hidden" id="waiting">
+    <p class="avatar-big" id="my-avatar"></p>
     <h2>You're in!</h2>
     <p class="big muted">See your name on the big screen?<br>Waiting for the host to start…</p>
   </div>
@@ -39,6 +42,7 @@
 
   <!-- Answer submitted -->
   <div class="screen hidden" id="answered">
+    <p class="avatar-big">🎁</p>
     <h2>Answer locked in!</h2>
     <p class="big muted">Waiting for everyone else…</p>
   </div>
@@ -52,7 +56,7 @@
 
   <!-- Game over -->
   <div class="screen hidden" id="finished">
-    <h2>Game over!</h2>
+    <h2>🎄 Game over! 🎄</h2>
     <p class="result" id="final-rank"></p>
     <p class="big" id="final-score"></p>
   </div>

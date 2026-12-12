@@ -34,6 +34,7 @@ QUESTIONS = [
 ]
 
 STATIC = Path(__file__).parent / "static"
+AVATARS = ["🎅", "🤶", "🦌", "⛄", "🎄", "🧝", "🐧", "🍪", "🎁", "⭐", "🔔", "🧸"]
 ID_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no 0/O/1/I confusion
 
 app = FastAPI(title="Bahoot")
@@ -41,9 +42,10 @@ app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
 class Player:
-    def __init__(self, name: str):
+    def __init__(self, name: str, avatar: str):
         self.id = secrets.token_urlsafe(8)
         self.name = name
+        self.avatar = avatar
         self.score = 0
         self.answer: int | None = None
         self.last_points = 0
@@ -70,7 +72,7 @@ games: dict[str, Game] = {}
 
 def leaderboard(g: Game) -> list[dict]:
     ranked = sorted(g.players.values(), key=lambda p: -p.score)
-    return [{"name": p.name, "score": p.score} for p in ranked]
+    return [{"name": p.name, "avatar": p.avatar, "score": p.score} for p in ranked]
 
 
 def rank_of(g: Game, p: Player) -> int:
@@ -94,7 +96,7 @@ def host_view(g: Game) -> dict:
         "type": "state",
         "phase": g.phase,
         "total": len(QUESTIONS),
-        "players": [p.name for p in g.players.values()],
+        "players": [{"name": p.name, "avatar": p.avatar} for p in g.players.values()],
     }
     if g.phase in ("question", "reveal"):
         v.update(question_fields(g))
@@ -118,6 +120,7 @@ def player_view(g: Game, p: Player) -> dict:
         "total": len(QUESTIONS),
         "pid": p.id,
         "name": p.name,
+        "avatar": p.avatar,
         "score": p.score,
     }
     if g.phase in ("question", "reveal"):
@@ -222,6 +225,11 @@ async def index():
     return FileResponse(STATIC / "index.html")
 
 
+@app.get("/api/avatars")
+async def avatars():
+    return AVATARS
+
+
 @app.get("/healthz")
 async def healthz():
     return {"ok": True, "games": len(games)}
@@ -274,6 +282,7 @@ async def ws_endpoint(
     token: str = "",
     pid: str = "",
     name: str = "",
+    avatar: str = "",
 ):
     await ws.accept()
     g = games.get(game_id.upper())
@@ -305,7 +314,9 @@ async def ws_endpoint(
             return await reject(ws, "Please enter a name.")
         if any(x.name.lower() == name.lower() for x in g.players.values()):
             return await reject(ws, "That name is taken, pick another.")
-        p = Player(name)
+        if avatar not in AVATARS:
+            avatar = secrets.choice(AVATARS)
+        p = Player(name, avatar)
         g.players[p.id] = p
     p.socket = ws
     await broadcast(g)
