@@ -29,21 +29,27 @@
   </div>
 
   <!-- Question -->
-  <div class="screen hidden" id="question">
+  <div class="screen hidden fit" id="question">
     <div class="question-text" id="q-text"></div>
-    <div class="status-row">
+    <div class="q-middle">
       <div class="timer" id="timer">30</div>
-      <div class="card big"><span id="answered">0</span> / <span id="total-players">0</span> answered</div>
-      <button id="skip">Skip</button>
+      <figure class="q-figure">
+        <img id="q-img" alt="">
+        <figcaption id="q-credit"></figcaption>
+      </figure>
+      <div class="side">
+        <div class="card big"><span id="answered">0</span> / <span id="total-players">0</span><br>answered</div>
+        <button id="skip">Skip</button>
+      </div>
     </div>
     <div class="options" id="q-options"></div>
   </div>
 
   <!-- Reveal -->
-  <div class="screen hidden" id="reveal">
+  <div class="screen hidden fit" id="reveal">
     <div class="question-text" id="r-text"></div>
     <div class="options" id="r-options"></div>
-    <h2>⭐ Top players ⭐</h2>
+    <h2 class="sub">⭐ Top players ⭐</h2>
     <div class="leaderboard" id="r-leaderboard"></div>
     <button id="next">Next</button>
   </div>

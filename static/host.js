@@ -48,10 +48,20 @@ function optionTiles(container, options, correct, counts) {
   );
 }
 
+// Load every question picture while players are joining, so none lag on screen.
+let preloaded = false;
+function preload(urls) {
+  if (preloaded || !urls) return;
+  preloaded = true;
+  urls.forEach((u) => { new Image().src = u; });
+}
+
 function render(s) {
   const progress = document.getElementById("progress");
   progress.textContent = s.phase === "question" || s.phase === "reveal"
     ? `Question ${s.index + 1} of ${s.total}` : `PIN ${gameId}`;
+
+  preload(s.images);
 
   if (s.phase === "lobby") {
     show("lobby");
@@ -66,6 +76,9 @@ function render(s) {
     document.getElementById("answered").textContent = s.answered;
     document.getElementById("total-players").textContent = s.players.length;
     optionTiles(document.getElementById("q-options"), s.options);
+    const img = document.getElementById("q-img");
+    if (img.getAttribute("src") !== s.image) img.src = s.image;
+    document.getElementById("q-credit").textContent = s.credit;
     startCountdown(document.getElementById("timer"), s.remaining);
   } else if (s.phase === "reveal") {
     stopCountdown();

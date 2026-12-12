@@ -1,6 +1,6 @@
 # Bahoot!
 
-A tiny live quiz game for demos: 3 questions, 30 seconds each.
+A tiny live quiz game for demos: 10 questions about the University of Plymouth, 30 seconds each.
 FastAPI + WebSockets on the server, plain HTML/CSS/JS in the browser.
 No database: all game state lives in memory, so a restart ends all games.
 
@@ -26,7 +26,7 @@ Phones on the same Wi-Fi can join via your computer's LAN IP (open the host page
 Scoring: 500 points for a correct answer + up to 500 more for answering fast.
 The question ends when the 30 seconds run out or everyone has answered.
 
-Edit `QUESTIONS` in `main.py` to change the quiz.
+Edit `QUESTIONS` in `main.py` to change the quiz; pictures live in `static/img` (sources in `CREDITS.md`).
 
 ## Deploy to Render
 
